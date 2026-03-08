@@ -2193,7 +2193,7 @@ struct proxy_cast_accessor_impl {
                              .is_const = std::is_const_v<U>,
                              .result_ptr = &result};
       proxy_invoke<D, O>(static_cast<Self>(self), ctx);
-      if (result == nullptr) [[unlikely]] {
+      if (result != nullptr) [[unlikely]] {
         PRO4D_THROW(bad_proxy_cast{});
       }
       return *static_cast<U*>(result);
