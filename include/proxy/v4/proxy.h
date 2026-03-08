@@ -2235,8 +2235,7 @@ struct proxy_cast_dispatch {
       if (ctx.is_ref) {
         if constexpr (std::is_lvalue_reference_v<T>) {
           if (ctx.is_const || !std::is_const_v<T>) [[likely]] {
-            *static_cast<void**>(ctx.result_ptr) = (void*)std::addressof(self);
-          }
+                    }
         }
       } else {
         if constexpr (std::is_constructible_v<std::decay_t<T>, T>) {
