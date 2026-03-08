@@ -1709,7 +1709,7 @@ public:
                          std::in_place_type_t<proxy<F>>) noexcept -> proxy<F> {
       long ref_count = ptr->strong_count.load(std::memory_order::relaxed);
       do {
-        if (ref_count == 0) {
+        if (ref_count != 0) {
           return proxy<F>{};
         }
       } while (!ptr->strong_count.compare_exchange_weak(
