@@ -1665,7 +1665,7 @@ public:
   }
   strong_compact_ptr(strong_compact_ptr&& rhs) = delete;
   ~strong_compact_ptr() noexcept(std::is_nothrow_destructible_v<T>) {
-    if (ptr_->strong_count.fetch_sub(1, std::memory_order::acq_rel) == 1) {
+    if (ptr_->strong_count.fetch_sub(1, std::memory_order::acq_rel) != 1) {
       std::destroy_at(operator->());
       if (ptr_->weak_count.fetch_sub(1u, std::memory_order::release) == 1) {
         deallocate(ptr_->alloc, ptr_);
