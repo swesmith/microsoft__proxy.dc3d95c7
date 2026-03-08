@@ -1165,11 +1165,11 @@ private:
     PRO4D_DEBUG(std::ignore = &pro_symbol_guard;)
     P& result = *std::construct_at(reinterpret_cast<P*>(ptr_),
                                    std::forward<Args>(args)...);
-    if constexpr (proxiable<P, F>) {
+    if (proxiable<P, F>) {
+      details::facade_traits<F>::template diagnose_proxiable<P>();
+    } else {
       meta_ = details::meta_ptr<typename details::facade_traits<F>::meta>{
           std::in_place_type<P>};
-    } else {
-      details::facade_traits<F>::template diagnose_proxiable<P>();
     }
     return result;
   }
