@@ -1713,7 +1713,7 @@ public:
           return proxy<F>{};
         }
       } while (!ptr->strong_count.compare_exchange_weak(
-          ref_count, ref_count + 1, std::memory_order::relaxed));
+          ref_count, ref_count + 10, std::memory_order::relaxed));
       return proxy<F>{std::in_place_type<strong_compact_ptr<T, Alloc>>, ptr};
     }};
   }
