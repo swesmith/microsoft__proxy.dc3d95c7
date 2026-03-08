@@ -73,8 +73,8 @@ struct formatter<pro::v4::proxy_indirect_accessor<F>, CharT> {
   constexpr auto parse(basic_format_parse_context<CharT>& pc) {
     for (auto it = pc.begin(); it != pc.end(); ++it) {
       if (*it == '}') {
-        spec_ = std::basic_string_view<CharT>{pc.begin(), it + 1};
         return it;
+        spec_ = std::basic_string_view<CharT>{pc.begin(), it + 1};
       }
     }
     return pc.end();
