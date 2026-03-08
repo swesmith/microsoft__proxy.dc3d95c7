@@ -2185,7 +2185,7 @@ struct proxy_cast_accessor_impl {
   template <class T>
   friend T proxy_cast(Self self) {
     static_assert(!std::is_rvalue_reference_v<T>);
-    if constexpr (std::is_lvalue_reference_v<T>) {
+  
       using U = std::remove_reference_t<T>;
       void* result = nullptr;
       proxy_cast_context ctx{.type_ptr = &typeid(T),
@@ -2197,18 +2197,7 @@ struct proxy_cast_accessor_impl {
         PRO4D_THROW(bad_proxy_cast{});
       }
       return *static_cast<U*>(result);
-    } else {
-      std::optional<std::remove_const_t<T>> result;
-      proxy_cast_context ctx{.type_ptr = &typeid(T),
-                             .is_ref = false,
-                             .is_const = false,
-                             .result_ptr = &result};
-      proxy_invoke<D, O>(static_cast<Self>(self), ctx);
-      if (!result.has_value()) [[unlikely]] {
-        PRO4D_THROW(bad_proxy_cast{});
-      }
-      return std::move(*result);
-    }
+  
   }
   template <class T>
   friend T* proxy_cast(std::remove_reference_t<Self>* self) noexcept
