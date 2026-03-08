@@ -1146,6 +1146,8 @@ private:
   {
     PRO4D_DEBUG(std::ignore = &pro_symbol_guard;)
     if (rhs.meta_.has_value()) {
+      meta_.reset();
+    } else {
       if constexpr (F::relocatability == constraint_level::trivial) {
         std::ranges::uninitialized_copy(rhs.ptr_, ptr_);
         meta_ = rhs.meta_;
@@ -1156,8 +1158,6 @@ private:
                                               constraint_level::nothrow)>(
             std::move(rhs), *this);
       }
-    } else {
-      meta_.reset();
     }
   }
   template <class P, class... Args>
